@@ -7,7 +7,7 @@ PDF and Word files are generated automatically, so the Markdown is the only sour
 
 | Document | Source | Current version |
 |---|---|---|
-| RackWare RMM 7.7 – Getting Started Guide (deploy, migrate, DR) | [docs/getting-started/getting-started.md](docs/getting-started/getting-started.md) | 1.3 |
+| RackWare RMM 7.7 – Getting Started Guide (deploy, migrate, DR) | [docs/getting-started/getting-started.md](docs/getting-started/getting-started.md) | 2.0 |
 
 Copy-and-paste commands for the Getting Started Guide: [docs/getting-started/commands.txt](docs/getting-started/commands.txt)
 
@@ -28,12 +28,22 @@ build/pdf.css              PDF look and feel
 Edit the Markdown (for example with Claude Code), commit, and push. Boxes use GitHub alert syntax:
 
 ```markdown
-> [!TIP]
-> Helpful advice.
+> [!NOTE]
+> Information only. No instructions.
 
-> [!WARNING]
-> Important – read before continuing.
+> [!CAUTION]
+> Start with the command, then give the risk (damage to data, licenses or services).
 ```
+
+### Writing standard: ASD-STE100 (Simplified Technical English)
+
+The Getting Started Guide (from version 2.0) is written in [ASD-STE100](https://www.asd-ste100.org/) Issue 9. Keep new text in STE:
+
+- **Words:** use only approved dictionary words, in their approved meaning and part of speech, plus technical nouns (product names, UI labels, ICT terms) and technical verbs for computer actions (click, type, copy, paste, install, download, update, reboot, log in). Common replacements: ensure/verify/confirm → make sure; check (verb) → examine or make sure; perform → do; create → make; allow/enable/permit → let; need/require → must or necessary; should → must; may → can; choose → select; provide → give or supply; obtain → get; display (verb) → show; test (verb) → do a test.
+- **Verbs:** imperative, simple present, simple past, simple future, and the past participle as an adjective. Active voice. No "-ing" verbs except in technical names.
+- **Sentences:** procedural ≤ 20 words, one instruction each, condition first ("If X, do Y"). Descriptive ≤ 25 words, paragraphs ≤ 6 sentences. Text in bold, quotes, code or parentheses counts as one word. No semicolons, no contractions, no "e.g.", "i.e." or "etc.".
+- **Notes and safety:** a NOTE gives information only, never an instruction. A CAUTION is for a risk of damage (data, license, service), a WARNING only for a risk of injury. Start them with the command, then give the risk. Put results and limits in the step itself, not in a note.
+- **Terms:** use one term for one thing (source server, target VM, standby VM, web console, OCI Console).
 
 ## Building locally (WSL / Linux)
 

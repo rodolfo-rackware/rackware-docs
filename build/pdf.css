@@ -52,9 +52,10 @@ div.note, div.tip, div.warning, div.important, div.caution {
 div.tip     { border-color: #2ea043; background: #e9f7ec; }
 div.note    { border-color: var(--blue); background: #e8f5fc; }
 div.warning, div.important { border-color: #e69100; background: #fff6de; }
+div.caution { border-color: #cf222e; background: #fdecee; }
 div.title p { margin: 0 0 2pt; font-weight: bold; }
-div.tip .title p { color: #2ea043; }  div.note .title p { color: var(--blue); }  div.warning .title p { color: #e69100; }
-div.note > p:last-child, div.tip > p:last-child, div.warning > p:last-child { margin-bottom: 0; }
+div.tip .title p { color: #2ea043; }  div.note .title p { color: var(--blue); }  div.warning .title p { color: #e69100; }  div.caution .title p { color: #cf222e; }
+div.note > p:last-child, div.tip > p:last-child, div.warning > p:last-child, div.caution > p:last-child { margin-bottom: 0; }
 
 ol, ul { padding-left: 20pt; }
 li { margin: 2pt 0; }

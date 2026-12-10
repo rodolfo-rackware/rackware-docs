@@ -1,5 +1,14 @@
 # Getting Started Guide – changelog
 
+## 2.0 – December 2026
+Full rewrite in ASD-STE100 Simplified Technical English (Issue 9). The procedures and product facts did not change.
+- Instructions in the imperative, one instruction per sentence, procedural sentences of 20 words or fewer, descriptive sentences of 25 words or fewer.
+- Approved STE words only (for example make sure, make, let, select, examine), plus technical nouns and computer technical verbs.
+- Notes give information only. Instructions that were in tips and notes are now steps. Results are in the steps.
+- Risks of data, license or service damage are CAUTION boxes (WARNING is only for injury risk). The PDF has a red style for CAUTION.
+- Long prose steps are now numbered steps (sections 3, 4, 7, 9).
+- Some headings changed (for example "Install RMM from the OCI Marketplace", "Make a DR policy"). The commands file uses the new headings and comments.
+
 ## 1.3 – December 2026
 - Section 8.3: corrected "Use Private IP" (how RMM reaches the new VM) and "Private IP" (fixed IP for the new VM), now separate rows.
 - Section 8.6: how the target's IP address is chosen, and a note on keeping the same IP addresses (needs a RackWare bridge server or 1:1 NAT – plan it with RackWare).
