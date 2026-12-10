@@ -7,7 +7,7 @@ PDF and Word files are generated automatically, so the Markdown is the only sour
 
 | Document | Source | Current version |
 |---|---|---|
-| RackWare RMM 7.7 – Getting Started Guide (deploy, migrate, DR) | [docs/getting-started/getting-started.md](docs/getting-started/getting-started.md) | 1.2 |
+| RackWare RMM 7.7 – Getting Started Guide (deploy, migrate, DR) | [docs/getting-started/getting-started.md](docs/getting-started/getting-started.md) | 1.3 |
 
 Copy-and-paste commands for the Getting Started Guide: [docs/getting-started/commands.txt](docs/getting-started/commands.txt)
 
@@ -17,6 +17,7 @@ Copy-and-paste commands for the Getting Started Guide: [docs/getting-started/com
 docs/<name>/<name>.md      the document (GitHub-flavored Markdown)
 docs/<name>/images/        its screenshots
 docs/<name>/CHANGELOG.md   what changed in each version
+docs/<name>/commands.txt   optional plain-text commands, delivered as <name>-commands.txt
 build/build.sh             builds output/<name>.pdf and .docx with pandoc + weasyprint
 build/pdf.css              PDF look and feel
 .github/workflows/         builds the files on GitHub and creates releases
@@ -48,10 +49,12 @@ Files appear in `output/` (ignored by git).
 
 1. Update the version in the document and add an entry to its `CHANGELOG.md`.
 2. Commit and push.
-3. Tag and push the tag – GitHub builds the files and creates a Release with the PDF and DOCX attached:
+3. Tag and push the tag – GitHub builds the files and creates a Release with the PDF and DOCX (and the commands file, if the document has one) attached:
 
 ```bash
-git tag getting-started-v1.3 && git push origin getting-started-v1.3
+git tag getting-started-v1.4 && git push origin getting-started-v1.4
 ```
+
+If you changed a command in the document, update its `commands.txt` too – it is maintained by hand.
 
 Every push to `main` also builds the files; download them from the workflow run (Actions → Build documents → Artifacts).

@@ -2,7 +2,7 @@
 
 **Deploy RMM | Migrate your first server | Protect it with Disaster Recovery**
 
-Version 1.2 · November 2026 · For RackWare Management Module (RMM) 7.7
+Version 1.3 · December 2026 · For RackWare Management Module (RMM) 7.7
 
 *Screens captured from a live RMM 7.7.6.5 deployment on Oracle Cloud Infrastructure (OCI). Names and IP addresses shown are examples.*
 
@@ -356,7 +356,7 @@ Choose one authentication method:
 
 2. Create a dynamic group: type **Dynamic groups** in the OCI Console search bar (Identity & Security → Domains → Default → Dynamic groups) → **Create dynamic group**. Name: **RackWareRMM**. Matching rule:
 
-   ```bash
+   ```text
    ALL {instance.id = '<OCID of the RMM instance>'}
    ```
 
@@ -386,7 +386,7 @@ Choose one authentication method:
 
 Minimum permissions for auto-provisioning (from the RackWare Cloud Parameters and Operations guide):
 
-```bash
+```text
 Allow dynamic-group RackWareRMM to read instance-images in compartment <target-compartment>
 Allow dynamic-group RackWareRMM to manage instances in compartment <target-compartment>
 Allow dynamic-group RackWareRMM to inspect vcns in compartment <target-compartment>
@@ -396,7 +396,11 @@ Allow dynamic-group RackWareRMM to read public-ips in compartment <target-compar
 Allow dynamic-group RackWareRMM to use vnics in compartment <target-compartment>
 Allow dynamic-group RackWareRMM to inspect vnic-attachments in compartment <target-compartment>
 Allow dynamic-group RackWareRMM to inspect compartments in tenancy
-# Servers with more than one disk also need:
+```
+
+Servers with more than one disk also need:
+
+```text
 Allow dynamic-group RackWareRMM to manage volumes in compartment <target-compartment>
 Allow dynamic-group RackWareRMM to manage volume-attachments in compartment <target-compartment>
 ```
@@ -495,7 +499,7 @@ Allow dynamic-group RackWareRMM to manage volume-attachments in compartment <tar
 
 1. Open TCP port 22 on all firewall profiles (elevated PowerShell), and allow TCP 22 from the RMM IP in the cloud firewall:
 
-   ```bash
+   ```powershell
    netsh advfirewall firewall add rule name=rw-tcp22-in dir=in action=allow protocol=TCP localport=22 profile=any
    ```
 
@@ -589,7 +593,8 @@ For Autoprovision hosts, open the **Autoprovision Config** tab (it exists only f
 | VCN Name, Subnet Name (required) | For each one, first choose the compartment that contains it, then the name. |
 | Compartment Name | Optional: compartment of the new VM. Empty = the cloud user's compartment. |
 | Shape / OCPUs / Memory | Leave empty to let RMM choose the shape closest to the source, or set your own. |
-| Use Private IP / Private IP | Yes = give the new VM a fixed private IP that you enter. |
+| Use Private IP | No (default) = RMM reaches the new VM on its private IP, or on its public IP if the private one does not answer. Yes = private IP only; choose it when the RMM reaches the target subnet over the VCN, VPN or FastConnect. |
+| Private IP | Optional fixed private IP for the new VM. It must be free and inside the selected subnet. Empty = OCI assigns one. |
 | No Public IP | No (default) = the new VM gets a public IP. Yes = private IP only. |
 | Storage Vault/Key, Provision Disks, NSG, Image Name, Dedicated Host, Capacity Reservation | Optional advanced settings. |
 
@@ -660,7 +665,8 @@ The wave page uses icon buttons (hover over an icon to see its name):
 
 *Figure 28 – The migrated server running in OCI*
 
-- **Logging in:** the target is a copy of the source, so use the **same users, passwords and SSH keys as on the source**. The hostname is the same; the IP address comes from the target subnet.
+- **Logging in:** the target is a copy of the source, so use the **same users, passwords and SSH keys as on the source**. The hostname is the same; the IP address comes from the target subnet (or is the fixed **Private IP** you set in Autoprovision Config, section 8.3).
+- **Keeping the same IP addresses:** by default the target gets a new IP and keeps the hostname, so update DNS at cutover. If the target must keep the source's IP addresses (for example, the source and target subnets are the same), the RMM can no longer route to both sides directly. This needs extra network design – NAT through a RackWare bridge server, or 1:1 NAT on an existing firewall. Plan it with RackWare or your partner before the first sync.
 - **Testing:** test the application on the target. Remember that every new sync **overwrites the target**, so changes made on it during testing are lost.
 
 When you are ready for the final switch:
@@ -922,7 +928,7 @@ Remove objects in this order (each step uses the trash icon of the object):
 - Documents linked from the OCI Marketplace listing: RMM Planning - Deployment - Prerequisite Guide; GUI Operations Guide; RackWare Disaster Recovery; Getting Started for Oracle Marketplace (BYOL).
 - The RMM Cloud Parameters and Operations guide (all cloud parameters and permissions) is available from RackWare Support.
 - RackWare Support: **support@rackwareinc.com**, +1 844 797 8776, or the **Contact Support** button on the Dashboard.
-- All commands of this guide are also available as plain text in the file RackWare_RMM_Guide_Commands.txt delivered with this guide (for copy and paste).
+- All commands of this guide are also available as plain text, for copy and paste, in the file **getting-started-commands.txt** delivered with this guide.
 
 
 ## Appendix – One-page checklist

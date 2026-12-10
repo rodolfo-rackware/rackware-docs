@@ -41,4 +41,9 @@ for d in "${docs[@]}"; do
   )
   weasyprint "$ROOT/output/$name.html" "$ROOT/output/$name.pdf"
   echo "  -> output/$name.pdf, output/$name.docx"
+  # Optional plain-text commands file, delivered as <name>-commands.txt
+  if [ -f "$d/commands.txt" ]; then
+    cp "$d/commands.txt" "$ROOT/output/$name-commands.txt"
+    echo "  -> output/$name-commands.txt"
+  fi
 done
